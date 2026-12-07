@@ -85,7 +85,27 @@ arch('controllers stay thin and invoke actions')
 
 ---
 
-## 5. Gate Verifikasi Per Fase (Laravel + Vue)
+## 5. Standar `.vscode/extensions.json` (Kompatibel Open VSX & VS Code)
+
+Sertakan `.vscode/extensions.json` saat inisialisasi proyek agar `Code - OSS` (Open VSX) maupun VS Code resmi otomatis menyarankan ekstensi inti:
+
+```json
+{
+  "recommendations": [
+    "bmewburn.vscode-intelephense-client",
+    "Vue.volar",
+    "bradlc.vscode-tailwindcss",
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "usernamehw.errorlens",
+    "EditorConfig.EditorConfig"
+  ]
+}
+```
+
+---
+
+## 6. Gate Verifikasi Per Fase (Laravel + Vue)
 
 ```bash
 ./vendor/bin/pint --test              # Code style

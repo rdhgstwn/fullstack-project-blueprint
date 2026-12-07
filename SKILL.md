@@ -66,7 +66,7 @@ Sebelum menulis atau mengubah kode, identifikasi dua hal:
 
 ### Tahap 3 — Struktur Modular & Gate Kualitas Otomatis
 - Organisasikan fitur ke batas modul yang jelas (`Core` vs `Modules/<Domain>` atau feature slices) dengan aturan **1 Action/Use-Case = 1 Tugas Bisnis** dan batas ukuran file/method yang ketat.
-- Pasang linter, formatter, static type-checker, dan architecture/boundary test **sejak awal proyek** — larang debug helper (`dd`, `dump`, `console.log`) lolos ke commit.
+- Pasang linter, formatter, static type-checker, starter `.vscode/extensions.json` (kompatibel Open VSX & VS Code), dan architecture/boundary test **sejak awal proyek** — larang debug helper (`dd`, `dump`, `console.log`) lolos ke commit.
 - *Implementasi per stack:* baca [stack-laravel-vue.md](./references/stack-laravel-vue.md) atau [stack-nextjs-ts.md](./references/stack-nextjs-ts.md).
 
 ### Tahap 4 — Semantic Design Tokens & Fondasi UI 4-Device

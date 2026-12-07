@@ -69,7 +69,26 @@ src/
 
 ---
 
-## 4. Gate Verifikasi Per Fase (Next.js / TS)
+## 4. Standar `.vscode/extensions.json` (Kompatibel Open VSX & VS Code)
+
+Sertakan `.vscode/extensions.json` saat inisialisasi proyek agar `Code - OSS` (Open VSX) maupun VS Code resmi otomatis menyarankan ekstensi inti:
+
+```json
+{
+  "recommendations": [
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "bradlc.vscode-tailwindcss",
+    "usernamehw.errorlens",
+    "EditorConfig.EditorConfig"
+  ]
+}
+```
+*(Tambahkan `"Prisma.prisma"` jika proyek menggunakan Prisma ORM.)*
+
+---
+
+## 5. Gate Verifikasi Per Fase (Next.js / TS)
 
 ```bash
 npx tsc --noEmit                      # Strict TypeScript check

@@ -23,7 +23,7 @@ fullstack-project-blueprint/
 
 1. **Domain Contract & Single Source of Truth** — Lock the Role × Permission matrix, typed backend enums, and a single domain calculator shared across UI, Print/PDF, and Excel/CSV exports.
 2. **Database Schema & 2-Layer Multi-Tenant Isolation** — Combine runtime tenant scoping (from authenticated sessions, never user payloads) with physical database Composite Foreign Keys `(parent_id, tenant_id)` and realistic dev seeders separated from production.
-3. **Modular Structure & Automated Quality Gates** — Enforce clean module boundaries, single-action use cases, file/method size limits, strict types, and zero debug helpers from day one.
+3. **Modular Structure & Automated Quality Gates** — Enforce clean module boundaries, single-action use cases, file/method size limits, strict types, Open VSX-compatible `.vscode/extensions.json` DX, and zero debug helpers from day one.
 4. **Semantic Design Tokens & 4-Device UI Foundation** — Lock Light/Dark CSS variables, 4-device `AppShell` (`Mobile 390px`, `Tablet 768px`, `Desktop 1440px`, `TV/4K 1920px+`), dual-view DataTables (Desktop Table + Mobile Card + sticky matrix column), `min-w-0` grid rules, and 4 UI states (`Loading`, `Empty`, `Error`, `Populated`).
 5. **Vertical Slice Feature Delivery** — Ship each feature end-to-end (migration → action/policy → controller/validation → 4-device UI → export → cross-role `200 OK` & `403 Forbidden` tests) before starting the next.
 6. **Automated Verification & Live 4-Viewport Audit** — Pass static analysis, production build, test suite, and live Playwright 4-viewport zero-overflow checks (`scrollWidth - innerWidth === 0`).
