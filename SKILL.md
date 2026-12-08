@@ -14,6 +14,15 @@ description: >-
 
 Playbook arsitektur untuk mencegah siklus tambal-sulam (*fix-fix-fix*) pada aplikasi web full-stack multi-role dan multi-tenant. Inti skill ini **stack-agnostic** (berlaku untuk Laravel + Vue/Inertia, Next.js/React/TS, Nuxt, Django/FastAPI, maupun Go), dengan adapter konkret di folder `references/`.
 
+> **Komposisi dengan Skill Lain (Jangan Duplikat):**
+> - **Alur proses & dokumen proyek (SDD):** gunakan `github/spec-kit` (`specify init . --integration agy`) — skill ini menjadi standar teknis / isi *Constitution* & *Plan*-nya.
+> - **Pemodelan domain, glosarium, & batas modul:** kombinasikan dengan `domain-modeling` (`GLOSSARY.md` + `docs/adr/`) dan `codebase-design`.
+> - **Diagram arsitektur, ERD, sequence API & diagnosis coupling:** gunakan `archify` (dan `archify-pr` untuk PR).
+> - **Optimasi skema & query database:** gunakan `supabase-postgres-best-practices` (PostgreSQL) atau `mysql` (MySQL/InnoDB).
+> - **Disiplin eksekusi, testing, & debugging:** gunakan `tdd`, `test-value`, `systematic-debugging`, `verification-before-completion`, `simplify-codebase`, dan `requesting-code-review`.
+> - **Desain UI & microcopy bebas klise AI:** riset referensi awal dengan `ui-ux-pro-max`, kunci arah visual & audit craft dengan `impeccable`, bersihkan teks UI ID/EN dengan `stop-slop`.
+> - **Audit keamanan mendalam / pen-test pra-rilis:** gunakan `security-audit`.
+
 ---
 
 ## Panduan Referensi Modular (Progressive Disclosure)
@@ -23,6 +32,7 @@ Jangan muat semua file sekaligus. Deteksi stack proyek terlebih dahulu, lalu bac
 | Topik / Tugas | Referensi |
 |---|---|
 | Matriks RBAC, Single Source of Truth rumus & enum, isolasi Multi-Tenant 2-lapis, seeder realistis | [domain-and-tenant-contract.md](./references/domain-and-tenant-contract.md) |
+| Matriks pemilihan teknologi/ADR, kontrak API REST/JSON, pagination, idempotency, Queue/Cache, **Secure-by-Default checklist** | [api-and-backend-contract.md](./references/api-and-backend-contract.md) |
 | Semantic CSS Tokens (Light/Dark), AppShell 4-Device, Dual-View Table, Anti-Overflow (`min-w-0`), kontrak state UI | [responsive-4device-ui.md](./references/responsive-4device-ui.md) |
 | Adapter konkret **Laravel (Modular Monolith) + Vue/Inertia + Pest + Larastan** | [stack-laravel-vue.md](./references/stack-laravel-vue.md) |
 | Adapter konkret **Next.js (App Router) / React / TypeScript + Prisma/Drizzle + Vitest** | [stack-nextjs-ts.md](./references/stack-nextjs-ts.md) |
@@ -53,19 +63,21 @@ Sebelum menulis atau mengubah kode, identifikasi dua hal:
 
 ## Playbook 6-Tahap ("Design First, Code Once")
 
-### Tahap 1 — Kontrak Domain & *Single Source of Truth*
+### Tahap 1 — Kontrak Domain, Teknologi, & API (*Single Source of Truth*)
+- Kunci **pilihan arsitektur & stack** (Modular Monolith vs Separate BE/FE, Postgres vs MySQL, Queue/Redis) beserta ADR ringkas di `docs/adr/`.
 - Kunci **Matriks Peran × Hak Akses** (`View`, `Create`, `Update`, `Delete`, `Export`) lintas seluruh peran sistem.
 - Satukan semua status di **Typed Backend Enum** dan seluruh rumus/formatter bisnis di **1 Domain Calculator/Service** yang dipakai bersama oleh API/SSR, tampilan cetak, dan ekspor Excel/CSV/PDF.
-- Sepakati format baku (tanggal, timezone, mata uang, persentase, pembulatan) sebelum migrasi pertama.
-- *Detail & template:* baca [domain-and-tenant-contract.md](./references/domain-and-tenant-contract.md).
+- Sepakati kontrak API (`/api/v1`, error envelope, paginasi, idempotency transaksi) dan format baku (tanggal, timezone, mata uang, persentase) sebelum migrasi pertama.
+- *Detail & template:* baca [domain-and-tenant-contract.md](./references/domain-and-tenant-contract.md) dan [api-and-backend-contract.md](./references/api-and-backend-contract.md).
 
 ### Tahap 2 — Skema Database & Isolasi Multi-Tenant 2-Lapis
 - **Lapis Aplikasi:** Resolver tenant dari sesi/token terautentikasi (bukan dari payload form), dengan auto-scoping query dan auto-fill `tenant_id`.
 - **Lapis Database:** **Composite Foreign Key** `(parent_id, tenant_id)` pada tabel turunan kritis agar database menolak relasi lintas tenant secara fisik.
 - **Seeder Realistis (Khusus Dev/Staging):** Variasi data nyata (nama panjang, status campuran, 30+ baris untuk menguji paginasi & grafik) yang **terpisah ketat** dari skrip inisialisasi production.
 
-### Tahap 3 — Struktur Modular & Gate Kualitas Otomatis
+### Tahap 3 — Struktur Modular, *Secure-by-Default*, & Gate Kualitas Otomatis
 - Organisasikan fitur ke batas modul yang jelas (`Core` vs `Modules/<Domain>` atau feature slices) dengan aturan **1 Action/Use-Case = 1 Tugas Bisnis** dan batas ukuran file/method yang ketat.
+- Terapkan standar **Queue/Cache ber-namespace tenant, Correlation ID logging, dan checklist *Secure-by-Default*** (cookie flags, CORS/CSP, validasi upload, anti-SSRF, webhook HMAC) sejak awal; lihat [api-and-backend-contract.md](./references/api-and-backend-contract.md).
 - Pasang linter, formatter, static type-checker, starter `.vscode/extensions.json` (kompatibel Open VSX & VS Code), dan architecture/boundary test **sejak awal proyek** — larang debug helper (`dd`, `dump`, `console.log`) lolos ke commit.
 - *Implementasi per stack:* baca [stack-laravel-vue.md](./references/stack-laravel-vue.md) atau [stack-nextjs-ts.md](./references/stack-nextjs-ts.md).
 

@@ -8,9 +8,10 @@ Works across modern web stacks — with concrete stack adapters for **Laravel + 
 
 ```text
 fullstack-project-blueprint/
-├── SKILL.md                              # Core 6-stage playbook, Greenfield vs Refactor modes, & DoD gates
+├── SKILL.md                              # Core 6-stage playbook, skill composition, Greenfield vs Refactor modes, & DoD gates
 ├── references/
 │   ├── domain-and-tenant-contract.md     # RBAC matrix template, Single Source of Truth, 2-layer multi-tenant isolation
+│   ├── api-and-backend-contract.md       # Tech/ADR matrix, REST API & error envelope, pagination, idempotency, Queue/Cache, Secure-by-Default
 │   ├── responsive-4device-ui.md          # Semantic CSS tokens (Light/Dark), 4-device AppShell, Dual-View table, min-w-0 rules
 │   ├── stack-laravel-vue.md              # Concrete adapter: Laravel Modular Monolith + Vue/Inertia + Pest + Larastan
 │   ├── stack-nextjs-ts.md                # Concrete adapter: Next.js App Router / React / TS + Prisma/Drizzle + Vitest
